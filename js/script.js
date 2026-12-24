@@ -20,7 +20,7 @@
 const SETTINGS = {
   // PLACEHOLDER: email address that receives quote requests
   quoteEmail: "info@clearviewwindowstroy.com",
-  quoteSubject: "Free Quote Request — Clear View Windows",
+  quoteSubject: "Free Quote Request (Winter Special) — Clear View Windows",
   // How far (px) the page must scroll before the header gets a shadow
   headerShadowOffset: 10,
 };
@@ -137,8 +137,8 @@ function validateQuote(data) {
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     errors.email = "Please enter a valid email address.";
   }
-  if (!data.town || !data.town.trim()) {
-    errors.town = "Please enter your town.";
+  if (!data.address || !data.address.trim()) {
+    errors.address = "Please enter your address or neighborhood.";
   }
 
   return errors;
@@ -150,8 +150,8 @@ function sendQuote(data) {
     `Name: ${data.name}`,
     `Phone: ${data.phone}`,
     `Email: ${data.email || "(not provided)"}`,
-    `Town: ${data.town}`,
-    `Service: ${data.service}`,
+    `Address / Neighborhood: ${data.address}`,
+    `Property Type: ${data.property}`,
     "",
     "Details:",
     data.message || "(none)",

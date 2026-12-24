@@ -1,16 +1,26 @@
 # Clear View Windows — Website
 
-Landing page for **Clear View Windows**, a window washing business in Troy, NY.
+Landing page for **Clear View Windows**, a window washing business serving the Troy, NY area.
 Built with plain **HTML, CSS and JavaScript**. No frameworks, no build step.
 
-## Viewing the site
+## Viewing the site locally
 
-Open `index.html` in a browser. Or, to run a local server:
+**Option 1: double-click.** Open `index.html` in your browser. This works for this
+single-page site.
+
+**Option 2: local server (recommended).** This behaves like the real website, and
+you'll need it once there are multiple pages. In Terminal:
 
 ```bash
+cd ~/github.com/clear-view-windows
 python3 -m http.server 8000
-# then visit http://localhost:8000
 ```
+
+Then visit <http://localhost:8000>. Press `Ctrl + C` in Terminal to stop the server.
+After editing a file, save it and refresh the browser.
+
+**Option 3: VS Code.** Install the "Live Server" extension, right-click `index.html`
+and choose **Open with Live Server**. The page refreshes automatically when you save.
 
 ## Folder structure
 
@@ -18,11 +28,13 @@ python3 -m http.server 8000
 clear-view-windows/
 ├── index.html          # Home / landing page
 ├── css/
-│   └── styles.css      # All styles (design tokens at the top)
+│   └── styles.css      # All styles (design tokens/colors at the top)
 ├── js/
 │   └── script.js       # Mobile nav, header shadow, footer year, quote form
-├── images/
-│   └── favicon.svg     # Logo mark / browser tab icon
+├── media/
+│   ├── logo/           # Logo + favicon
+│   ├── photos/         # Web-ready photos used on the site
+│   └── originals/      # Full-size photo archive (NOT tracked in git)
 ├── service-areas/      # FUTURE: one page per town (e.g. albany.html)
 ├── blog/               # FUTURE: blog posts
 ├── robots.txt          # Search engine crawl rules
@@ -32,26 +44,34 @@ clear-view-windows/
 
 ## Common edits
 
-| What                         | Where                                                    |
-|------------------------------|----------------------------------------------------------|
-| Brand colors, fonts, spacing | `css/styles.css` → section 1 "Design Tokens"             |
-| Phone, email, domain         | Search all files for `PLACEHOLDER`                       |
-| Quote form recipient email   | `js/script.js` → `SETTINGS.quoteEmail`                   |
-| Services                     | `index.html` → SERVICES section (copy a `card` block)    |
-| Service area towns           | `index.html` → SERVICE AREAS section **and** JSON-LD `areaServed` in `<head>` |
-| Hero photo                   | Add `images/hero.jpg`, see comment in `styles.css` section 6 |
+| What                         | Where                                                         |
+|------------------------------|---------------------------------------------------------------|
+| Brand colors, fonts, spacing | `css/styles.css` → section 1 "Design Tokens"                  |
+| Phone, email, domain         | Search all files for `PLACEHOLDER`                            |
+| Winter special offer text    | `index.html` → WINTER OFF-SEASON SPECIAL → `.special-offer`   |
+| Business hours               | `index.html` → search `HOURS` (contact section, footer) **and** `openingHoursSpecification` in `<head>` |
+| Quote form recipient email   | `js/script.js` → `SETTINGS.quoteEmail`                        |
+| Hero photo                   | Add `media/photos/hero.jpg`, see comment in `styles.css` section 6 |
+| Logo                         | Put the designer's file in `media/logo/` and update the `<img>` in the header |
+
+## Seasonal content
+
+The **Winter Off-Season Special** is a separate section (`#winter-special`) with its own
+CSS block (`styles.css` section 8). When the season changes, edit or replace that section
+and update the "Winter Special" nav link, the hero button, and the page `<title>`.
 
 ## Before going live
 
-- [ ] Replace all `PLACEHOLDER` values (phone, email, domain)
-- [ ] Confirm claims such as "Fully Insured" and the streak-free guarantee terms
-- [ ] Add `images/og-image.jpg` (1200×630) for social media link previews
-- [ ] Set up a Google Business Profile with the same name, phone and area
+- [ ] Replace all `PLACEHOLDER` values (phone, email, domain, winter offer details)
+- [ ] Add `media/photos/og-image.jpg` (1200×630) for social media link previews
+- [ ] Add the designer's logo
+- [ ] Set up a Google Business Profile with the same name, phone, hours and area
 
 ## Roadmap
 
-1. **Service area pages:** create `service-areas/<town>.html`, then turn the town
-   names in the Service Areas section into links and add each page to `sitemap.xml`.
+1. **Service area pages:** create `service-areas/<town>.html`, add a town list to the
+   Service Area section, update `areaServed` in the structured data, and add each page
+   to `sitemap.xml`.
 2. **Blog:** `blog/` folder, with social media integration later.
 3. **Quote form:** currently opens the visitor's email app (`mailto:`). Can be
    swapped for a form service (Formspree, Netlify Forms) without a custom backend.

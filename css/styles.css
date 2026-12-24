@@ -9,14 +9,15 @@
    5.  Header & Navigation
    6.  Hero
    7.  Sections (shared)
-   8.  Services Cards
-   9.  How It Works Steps
-   10. Why Choose Us Features
-   11. Service Areas
-   12. FAQ
-   13. Contact / Quote Form
-   14. Footer
-   15. Responsive (tablet & desktop)
+   8.  Winter Special (seasonal)
+   9.  Services / Methods Cards
+   10. How It Works Steps
+   11. Why Choose Us Features
+   12. Service Area
+   13. FAQ
+   14. Contact / Quote Form
+   15. Footer
+   16. Responsive (tablet & desktop)
    ========================================================================== */
 
 
@@ -37,6 +38,7 @@
   --color-border: #dbe7f0;
   --color-error: #c0392b;
   --color-success: #1e8449;
+  --color-ice: #e6f4fd;            /* winter special background */
 
   /* Typography */
   --font-main: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -186,7 +188,7 @@ ul, ol { list-style: none; }
 
 /* ==========================================================================
    5. HEADER & NAVIGATION
-   Mobile-first: nav is a dropdown on small screens (see section 15 for desktop).
+   Mobile-first: nav is a dropdown on small screens (see section 16 for desktop).
    ========================================================================== */
 .site-header {
   position: sticky;
@@ -269,7 +271,7 @@ ul, ol { list-style: none; }
    6. HERO
    To use a photo instead of the gradient, add to .hero:
      background: linear-gradient(rgba(10,40,70,.7), rgba(10,40,70,.7)),
-                 url("../images/hero.jpg") center / cover no-repeat;
+                 url("../media/photos/hero.jpg") center / cover no-repeat;
    ========================================================================== */
 .hero {
   background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 60%, var(--color-accent) 100%);
@@ -336,12 +338,75 @@ ul, ol { list-style: none; }
 
 
 /* ==========================================================================
-   8. SERVICES CARDS
+   8. WINTER SPECIAL (seasonal)
+   Swap or remove this block along with the #winter-special section.
+   ========================================================================== */
+.special { padding-top: 3.5rem; }
+
+.special-box {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  background: var(--color-ice);
+  border: 2px solid var(--color-accent);
+  border-radius: calc(var(--radius) * 1.5);
+  padding: 2.5rem 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.special-content h2 { margin-bottom: 1rem; }
+
+.special-offer {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  background: var(--color-white);
+  border-left: 4px solid var(--color-primary);
+  padding: 0.85rem 1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 1.5rem 0;
+}
+
+.special-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-self: center;
+}
+.special-benefits li {
+  background: var(--color-white);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+.special-benefits strong {
+  display: block;
+  color: var(--color-dark);
+}
+.special-benefits span { color: var(--color-muted); font-size: 0.95rem; }
+
+
+/* ==========================================================================
+   9. SERVICES / METHODS CARDS
    ========================================================================== */
 .card-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
+}
+
+/* Checkmark bullet list inside a card */
+.card-list { margin-top: 1rem; }
+.card-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+.card-list li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 700;
 }
 
 .card {
@@ -371,7 +436,7 @@ ul, ol { list-style: none; }
 
 
 /* ==========================================================================
-   9. HOW IT WORKS STEPS
+   10. HOW IT WORKS STEPS
    ========================================================================== */
 .steps {
   display: grid;
@@ -397,7 +462,7 @@ ul, ol { list-style: none; }
 
 
 /* ==========================================================================
-   10. WHY CHOOSE US FEATURES
+   11. WHY CHOOSE US FEATURES
    ========================================================================== */
 .feature-grid {
   display: grid;
@@ -415,8 +480,21 @@ ul, ol { list-style: none; }
 
 
 /* ==========================================================================
-   11. SERVICE AREAS
+   12. SERVICE AREA
    ========================================================================== */
+.service-area-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.service-area-icon { font-size: 2.25rem; line-height: 1; }
+.service-area-box h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+
+/* FUTURE: town list styles, for when service-area pages are added */
 .area-list {
   display: flex;
   flex-wrap: wrap;
@@ -443,15 +521,10 @@ ul, ol { list-style: none; }
   color: var(--color-white);
 }
 
-.area-note {
-  text-align: center;
-  margin-top: 2rem;
-  color: var(--color-muted);
-}
 
 
 /* ==========================================================================
-   12. FAQ
+   13. FAQ
    ========================================================================== */
 .faq-list { display: flex; flex-direction: column; gap: 1rem; }
 
@@ -488,7 +561,7 @@ ul, ol { list-style: none; }
 
 
 /* ==========================================================================
-   13. CONTACT / QUOTE FORM
+   14. CONTACT / QUOTE FORM
    ========================================================================== */
 .section-cta {
   background: linear-gradient(135deg, var(--color-dark), var(--color-primary));
@@ -508,6 +581,19 @@ ul, ol { list-style: none; }
 .contact-list li { margin-bottom: 0.6rem; }
 .contact-list a { color: var(--color-white); text-decoration: underline; }
 .contact-list a:hover { color: var(--color-accent); }
+
+.hours-title {
+  color: var(--color-white);
+  font-size: 1.05rem;
+  margin: 1.75rem 0 0.6rem;
+}
+.hours-list { max-width: 320px; }
+.hours-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
 
 .quote-form {
   background: var(--color-white);
@@ -562,7 +648,7 @@ ul, ol { list-style: none; }
 
 
 /* ==========================================================================
-   14. FOOTER
+   15. FOOTER
    ========================================================================== */
 .site-footer {
   background: var(--color-dark);
@@ -598,7 +684,7 @@ ul, ol { list-style: none; }
 
 
 /* ==========================================================================
-   15. RESPONSIVE
+   16. RESPONSIVE
    ========================================================================== */
 
 /* ---------- Tablet (640px and up) ---------- */
@@ -635,6 +721,9 @@ ul, ol { list-style: none; }
   .hero { padding: 7rem 0 7.5rem; }
 
   .card-grid  { grid-template-columns: repeat(3, 1fr); }
+  .card-grid-2 { grid-template-columns: repeat(2, 1fr); max-width: 960px; margin: 0 auto; }
+
+  .special-box { grid-template-columns: 3fr 2fr; gap: 3rem; padding: 3.5rem; }
   .steps      { grid-template-columns: repeat(3, 1fr); }
   .feature-grid { grid-template-columns: repeat(4, 1fr); }
 

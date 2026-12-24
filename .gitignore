@@ -8,3 +8,7 @@
 
 # Logs / misc
 *.log
+
+# Full-size original photos (archive only, not used directly on the site)
+media/originals/*
+!media/originals/.gitkeep
