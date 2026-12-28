@@ -27,21 +27,23 @@
    ========================================================================== */
 :root {
   /* Brand colors */
-  --color-primary: #0a6fb8;        /* main blue */
-  --color-primary-dark: #07548c;   /* hover state */
-  --color-accent: #38bdf8;         /* light sky blue */
-  --color-dark: #0f2a3f;           /* headings, footer */
+  --color-primary: #004aad;        /* main blue (logo window frame) */
+  --color-primary-dark: #003a8c;   /* hover state (darker shade of main blue) */
+  --color-accent: #0081cc;         /* bright blue (logo lettering & skyline) */
+  --color-dark: #000b3d;           /* headings, footer (logo outline navy) */
+  --color-green: #007a3f;          /* logo green: accent lines & box outlines */
   --color-text: #334155;           /* body text */
   --color-muted: #64748b;          /* secondary text */
-  --color-light: #f0f7fc;          /* alternate section background */
+  --color-light: #f0f4fa;          /* alternate section background (tint of main blue) */
   --color-white: #ffffff;
-  --color-border: #dbe7f0;
+  --color-border: #cce4d8;         /* light tint of logo green */
   --color-error: #c0392b;
   --color-success: #1e8449;
-  --color-ice: #e6f4fd;            /* winter special background */
+  --color-ice: #e6f2fa;            /* winter special background (tint of bright blue) */
 
   /* Typography */
-  --font-main: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-main: "Bai Jamjuree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Chakra Petch", var(--font-main); /* stand-in for "Worker", the logo font */
   --font-size-base: 1rem;
 
   /* Spacing & layout */
@@ -49,8 +51,8 @@
   --container-narrow: 800px;
   --section-padding: 4.5rem;
   --radius: 10px;
-  --shadow: 0 4px 20px rgba(15, 42, 63, 0.08);
-  --shadow-hover: 0 10px 30px rgba(15, 42, 63, 0.15);
+  --shadow: 0 4px 20px rgba(0, 11, 61, 0.08);
+  --shadow-hover: 0 10px 30px rgba(0, 11, 61, 0.15);
   --transition: 0.25s ease;
   --header-height: 70px;
 }
@@ -82,6 +84,7 @@ body {
 }
 
 h1, h2, h3, h4 {
+  font-family: var(--font-heading);
   color: var(--color-dark);
   line-height: 1.2;
   font-weight: 700;
@@ -190,14 +193,56 @@ ul, ol { list-style: none; }
    5. HEADER & NAVIGATION
    Mobile-first: nav is a dropdown on small screens (see section 16 for desktop).
    ========================================================================== */
+/* "Aero" glass header (Windows 7 style): a frosted, blue-tinted pane with a
+   glossy highlight on the top half. The page blurs through it on scroll. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--color-white);
+  background:
+    /* glossy shine: bright top half, sharp "horizon" at 50%, soft glow at the bottom */
+    linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.90) 0%,
+      rgba(255, 255, 255, 0.58) 50%,
+      rgba(255, 255, 255, 0.36) 50%,
+      rgba(255, 255, 255, 0.55) 100%),
+    /* glass tint (logo bright blue) */
+    rgba(0, 129, 204, 0.22);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border-bottom: 1px solid rgba(0, 74, 173, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),   /* bright top edge */
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5);   /* inner glow along the bottom */
   transition: box-shadow var(--transition);
 }
-.site-header.is-scrolled { box-shadow: var(--shadow); } /* added by script.js */
+.site-header.is-scrolled { /* added by script.js */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    0 4px 20px rgba(0, 11, 61, 0.18);
+}
+/* Browsers without blur support get a more solid pane so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background-color: rgba(222, 238, 249, 0.96); }
+}
+
+/* Soft white glow behind header text, like Aero title bars */
+.site-header .logo-text,
+.site-header .nav-list a:not(.btn) {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 3px rgba(255, 255, 255, 0.9);
+}
+
+/* Glossy "Free Quote" button to match the glass */
+.site-header .btn-primary {
+  background-image: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.10) 50%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(255, 255, 255, 0.12) 100%);
+  border-color: rgba(0, 11, 61, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 1px 3px rgba(0, 11, 61, 0.25);
+}
 
 .header-inner {
   display: flex;
@@ -211,6 +256,8 @@ ul, ol { list-style: none; }
   align-items: center;
   gap: 0.6rem;
   color: var(--color-dark);
+  font-family: var(--font-heading);
+  font-variant: small-caps; /* matches the logo lettering */
   font-size: 1.25rem;
   font-weight: 500;
 }
@@ -245,7 +292,8 @@ ul, ol { list-style: none; }
   top: var(--header-height);
   left: 0;
   right: 0;
-  background: var(--color-white);
+  background: rgba(240, 246, 252, 0.98); /* frosted pane under the glass header */
+  border-bottom: 1px solid rgba(0, 74, 173, 0.25);
   box-shadow: var(--shadow);
   display: none;
 }
@@ -270,7 +318,7 @@ ul, ol { list-style: none; }
 /* ==========================================================================
    6. HERO
    To use a photo instead of the gradient, add to .hero:
-     background: linear-gradient(rgba(10,40,70,.7), rgba(10,40,70,.7)),
+     background: linear-gradient(rgba(0,11,61,.7), rgba(0,11,61,.7)),
                  url("../media/photos/hero.jpg") center / cover no-repeat;
    ========================================================================== */
 .hero {
@@ -348,7 +396,7 @@ ul, ol { list-style: none; }
   grid-template-columns: 1fr;
   gap: 2rem;
   background: var(--color-ice);
-  border: 2px solid var(--color-accent);
+  border: 2px solid var(--color-green);
   border-radius: calc(var(--radius) * 1.5);
   padding: 2.5rem 1.75rem;
   box-shadow: var(--shadow);
@@ -361,7 +409,7 @@ ul, ol { list-style: none; }
   font-weight: 700;
   color: var(--color-primary-dark);
   background: var(--color-white);
-  border-left: 4px solid var(--color-primary);
+  border-left: 4px solid var(--color-green);
   padding: 0.85rem 1rem;
   border-radius: 0 var(--radius) var(--radius) 0;
   margin: 1.5rem 0;
@@ -472,7 +520,7 @@ ul, ol { list-style: none; }
 
 .feature {
   padding: 1.5rem;
-  border-left: 4px solid var(--color-primary);
+  border-left: 4px solid var(--color-green);
   background: var(--color-light);
   border-radius: 0 var(--radius) var(--radius) 0;
 }
@@ -631,7 +679,7 @@ ul, ol { list-style: none; }
 .form-row textarea:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(10, 111, 184, 0.15);
+  box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.15);
 }
 
 /* Error state (added by script.js) */
@@ -663,7 +711,12 @@ ul, ol { list-style: none; }
   padding-bottom: 2.5rem;
 }
 
-.footer-logo { font-size: 1.3rem; color: var(--color-white); }
+.footer-logo {
+  font-family: var(--font-heading);
+  font-variant: small-caps;
+  font-size: 1.3rem;
+  color: var(--color-white);
+}
 .footer-logo strong { color: var(--color-accent); }
 
 .footer-col h4 {
@@ -699,25 +752,6 @@ ul, ol { list-style: none; }
 @media (min-width: 900px) {
   :root { --section-padding: 6rem; }
 
-  /* Show full nav, hide hamburger */
-  .nav-toggle { display: none; }
-
-  .site-nav {
-    position: static;
-    display: block;
-    box-shadow: none;
-    background: transparent;
-  }
-
-  .nav-list {
-    flex-direction: row;
-    align-items: center;
-    padding: 0;
-    gap: 1.75rem;
-  }
-  .nav-list a { padding: 0; }
-  .nav-list .btn { margin-top: 0; padding: 0.55rem 1.1rem; }
-
   .hero { padding: 7rem 0 7.5rem; }
 
   .card-grid  { grid-template-columns: repeat(3, 1fr); }
@@ -730,6 +764,31 @@ ul, ol { list-style: none; }
   .contact-inner { grid-template-columns: 1fr 1fr; gap: 4rem; }
 
   .footer-inner { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* ---------- Full navigation bar (1024px and up) ----------
+   Six links + the Contact button need about 1000px, so narrower
+   screens keep the hamburger menu. */
+@media (min-width: 1024px) {
+  /* Show full nav, hide hamburger */
+  .nav-toggle { display: none; }
+
+  .site-nav {
+    position: static;
+    display: block;
+    box-shadow: none;
+    background: transparent;
+    border-bottom: 0;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    gap: 1.75rem;
+  }
+  .nav-list a { padding: 0; white-space: nowrap; }
+  .nav-list .btn { margin-top: 0; padding: 0.55rem 1.1rem; }
 }
 
 /* Respect users who prefer reduced motion */

@@ -62,7 +62,7 @@ and update the "Winter Special" nav link, the hero button, and the page `<title>
 
 ## Before going live
 
-- [ ] Replace all `PLACEHOLDER` values (phone, email, domain, winter offer details)
+- [ ] Replace all `PLACEHOLDER` values (phone, email, domain, winter offer details, About Us text)
 - [ ] Add `media/photos/og-image.jpg` (1200×630) for social media link previews
 - [ ] Add the designer's logo
 - [ ] Set up a Google Business Profile with the same name, phone, hours and area
