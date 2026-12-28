@@ -51,14 +51,14 @@ clear-view-windows/
 | Winter special offer text    | `index.html` → WINTER OFF-SEASON SPECIAL → `.special-offer`   |
 | Business hours               | `index.html` → search `HOURS` (contact section, footer) **and** `openingHoursSpecification` in `<head>` |
 | Quote form recipient email   | `js/script.js` → `SETTINGS.quoteEmail`                        |
-| Hero photo                   | Add `media/photos/hero.jpg`, see comment in `styles.css` section 6 |
+| Hero photo                   | Replace `media/photos/hero_image.jpg` (about 2000×1000, under 300 KB), see `styles.css` section 6 |
 | Logo                         | Put the designer's file in `media/logo/` and update the `<img>` in the header |
 
 ## Seasonal content
 
 The **Winter Off-Season Special** is a separate section (`#winter-special`) with its own
 CSS block (`styles.css` section 8). When the season changes, edit or replace that section
-and update the "Winter Special" nav link, the hero button, and the page `<title>`.
+and update the "Winter Special" nav link and the page `<title>`.
 
 ## Before going live
 
