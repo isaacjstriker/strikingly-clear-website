@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Clear View Windows — Main Script
+   Strikingly Clear Windows — Main Script
    --------------------------------------------------------------------------
    Plain JavaScript, no libraries. Each feature lives in its own function
    and is started from init() at the bottom of this file.
@@ -19,8 +19,8 @@
    ========================================================================== */
 const SETTINGS = {
   // PLACEHOLDER: email address that receives quote requests
-  quoteEmail: "info@clearviewwindowstroy.com",
-  quoteSubject: "Free Quote Request (Winter Special) — Clear View Windows",
+  quoteEmail: "info@strikinglyclear.com",
+  quoteSubject: "Free Quote Request (Winter Special) — Strikingly Clear Windows",
   // How far (px) the page must scroll before the header gets a shadow
   headerShadowOffset: 10,
 };

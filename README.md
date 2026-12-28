@@ -1,6 +1,6 @@
-# Clear View Windows — Website
+# Strikingly Clear Windows — Website
 
-Landing page for **Clear View Windows**, a window washing business serving the Troy, NY area.
+Landing page for **Strikingly Clear Windows**, a window washing business serving the Troy, NY area.
 Built with plain **HTML, CSS and JavaScript**. No frameworks, no build step.
 
 ## Viewing the site locally
