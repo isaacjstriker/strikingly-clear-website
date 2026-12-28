@@ -131,7 +131,13 @@
     <section class="hero" id="home">
       <div class="container hero-inner">
         <div class="hero-content">
-          <h1>Professional Window Washing in Troy, NY</h1>
+          <!-- Logo as the main heading. The hidden text keeps the keyword heading
+               for search engines and screen readers. Logo file: made from
+               media/logo/business-logo.png (background removed, tagline cut out). -->
+          <h1 class="hero-logo">
+            <img src="media/logo/logo-hero.png" alt="Strikingly Clear Windows" width="1482" height="581">
+            <span class="visually-hidden">Professional Window Washing in Troy, NY</span>
+          </h1>
           <p class="eyebrow hero-tagline"><span>Difference you can see.</span> <span>Business you can trust.</span></p>
           <p class="hero-subtitle">
             No matter the time of year, your windows should look crystal clear. Your customers
@@ -144,51 +150,9 @@
             <a href="#our-methods" class="btn btn-outline">Our Methods</a>
           </div>
           <ul class="hero-badges">
-            <li>✔ Year Round Cleaning</li>
-            <li>✔ Locally Owned &amp; Operated</li>
-            <li>✔ Free Estimates</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         WINTER OFF-SEASON SPECIAL
-         SEASONAL: swap this section out when the season changes.
-         Put the specific offer (discount, end date) in the
-         .special-offer paragraph below.
-         ========================================================= -->
-    <section class="section special" id="winter-special">
-      <div class="container">
-        <div class="special-box">
-          <div class="special-content">
-            <p class="eyebrow">❄ Off-Season Special</p>
-            <h2>Winter Window Washing in Troy, NY</h2>
-            <p>
-              Washing windows in cold weather takes the right equipment, the right
-              cleaning solution and the right technique. We handle winter window
-              washing so you can enjoy clear glass all season long.
-            </p>
-
-            <!-- PLACEHOLDER: replace with the specific offer, e.g. "15% off all bookings through March 31" -->
-            <p class="special-offer">Off-season pricing is available now. Call or request a quote for details.</p>
-
-            <a href="#contact" class="btn btn-primary">Claim the Winter Special</a>
-          </div>
-
-          <ul class="special-benefits">
-            <li>
-              <strong>More natural light</strong>
-              <span>Make the most of short winter days with clear glass.</span>
-            </li>
-            <li>
-              <strong>Clear away winter grime</strong>
-              <span>Remove the road salt, dirt and film that builds up in cold months.</span>
-            </li>
-            <li>
-              <strong>Easier scheduling</strong>
-              <span>Book now, before the spring rush.</span>
-            </li>
+            <li>Year Round Cleaning</li>
+            <li>Locally Owned &amp; Operated</li>
+            <li>Free Estimates</li>
           </ul>
         </div>
       </div>
@@ -198,7 +162,7 @@
          SERVICES / METHODS
          To add a card: copy one <article class="card"> block.
          ========================================================= -->
-    <section class="section section-alt" id="our-methods">
+    <section class="section" id="our-methods">
       <div class="container">
         <header class="section-header">
           <p class="eyebrow">Our Methods</p>
@@ -240,6 +204,48 @@
     </section>
 
     <!-- =========================================================
+         WINTER OFF-SEASON SPECIAL
+         SEASONAL: swap this section out when the season changes.
+         Put the specific offer (discount, end date) in the
+         .special-offer paragraph below.
+         ========================================================= -->
+    <section class="section section-alt special" id="winter-special">
+      <div class="container">
+        <div class="special-box">
+          <div class="special-content">
+            <p class="eyebrow">❄ Off-Season Special</p>
+            <h2>Winter Window Washing in Troy, NY</h2>
+            <p>
+              Washing windows in cold weather takes the right equipment, the right
+              cleaning solution and the right technique. We handle winter window
+              washing so you can enjoy clear glass all season long.
+            </p>
+
+            <!-- PLACEHOLDER: replace with the specific offer, e.g. "15% off all bookings through March 31" -->
+            <p class="special-offer">Off-season pricing is available now. Call or request a quote for details.</p>
+
+            <a href="#contact" class="btn btn-primary">Claim the Winter Special</a>
+          </div>
+
+          <ul class="special-benefits">
+            <li>
+              <strong>More natural light</strong>
+              <span>Make the most of short winter days with clear glass.</span>
+            </li>
+            <li>
+              <strong>Clear away winter grime</strong>
+              <span>Remove the road salt, dirt and film that builds up in cold months.</span>
+            </li>
+            <li>
+              <strong>Easier scheduling</strong>
+              <span>Book now, before the spring rush.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
          HOW IT WORKS
          ========================================================= -->
     <section class="section" id="how-it-works">
@@ -274,7 +280,7 @@
          PLACEHOLDER: replace the bracketed text with your own story
          before going live.
          ========================================================= -->
-    <section class="section" id="about-us">
+    <section class="section section-alt" id="about-us">
       <div class="container container-narrow">
         <header class="section-header">
           <p class="eyebrow">About Us</p>
@@ -289,7 +295,7 @@
     <!-- =========================================================
          WHY CHOOSE US
          ========================================================= -->
-    <section class="section section-alt" id="why-us">
+    <section class="section" id="why-us">
       <div class="container">
         <header class="section-header">
           <p class="eyebrow">Why Strikingly Clear Windows</p>
@@ -331,7 +337,7 @@
          <ul class="area-list"><li><a href="service-areas/albany.html">Albany</a></li></ul>
          Also update "areaServed" in the structured data in <head>.
          ========================================================= -->
-    <section class="section service-area" id="service-area">
+    <section class="section section-alt service-area" id="service-area">
       <div class="container container-narrow">
         <div class="service-area-box">
           <span class="service-area-icon" aria-hidden="true">📍</span>
@@ -347,7 +353,7 @@
          FAQ
          Uses native <details>/<summary>, so no JavaScript is needed.
          ========================================================= -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq">
       <div class="container container-narrow">
         <header class="section-header">
           <p class="eyebrow">FAQ</p>
