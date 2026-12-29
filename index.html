@@ -3,35 +3,40 @@
 <head>
   <!-- =========================================================
        META / SEO
-       Edit the title, description and URLs below.
+       Title: keep under ~60 characters so Google doesn't cut it off.
+       Description: keep under ~160 characters.
        PLACEHOLDER values are marked — search this file for "PLACEHOLDER".
        ========================================================= -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Window Washing Troy, NY | Strikingly Clear Windows | Winter Window Cleaning Special</title>
-  <meta name="description" content="Strikingly Clear Windows provides professional window washing in Troy, NY and the surrounding area. Water-fed pole and traditional squeegee cleaning. Ask about our winter off-season special. Free quotes.">
-  <meta name="keywords" content="window washing Troy NY, window cleaning Troy NY, window cleaners Troy NY, window washer near me, winter window cleaning, water fed pole window cleaning, squeegee window cleaning, professional window cleaning Troy">
+  <title>Window Cleaning in Troy, NY | Strikingly Clear Windows</title>
+  <meta name="description" content="Locally owned window cleaning in Troy, NY and nearby towns. Water-fed pole and hand squeegee window washing for homes and businesses. Free quotes.">
   <meta name="author" content="Strikingly Clear Windows">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="geo.region" content="US-NY">
   <meta name="geo.placename" content="Troy, New York">
 
-  <!-- PLACEHOLDER: replace with your real domain -->
   <link rel="canonical" href="https://www.strikinglyclear.com/">
 
-  <!-- Open Graph (Facebook, LinkedIn, etc.) -->
+  <!-- Open Graph (link previews on Facebook, LinkedIn, iMessage, etc.)
+       Preview image: media/photos/og-image.jpg (1200×630) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Strikingly Clear Windows | Window Washing in Troy, NY">
-  <meta property="og:description" content="Professional window washing serving the Troy, NY area. Ask about our winter off-season special.">
-  <meta property="og:url" content="https://www.strikinglyclear.com/">       <!-- PLACEHOLDER -->
-  <meta property="og:image" content="https://www.strikinglyclear.com/media/photos/og-image.jpg"> <!-- PLACEHOLDER: add a 1200x630 photo -->
+  <meta property="og:site_name" content="Strikingly Clear Windows">
+  <meta property="og:title" content="Window Cleaning in Troy, NY | Strikingly Clear Windows">
+  <meta property="og:description" content="Locally owned window cleaning for homes and businesses in Troy, NY and nearby towns. Free quotes.">
+  <meta property="og:url" content="https://www.strikinglyclear.com/">
+  <meta property="og:image" content="https://www.strikinglyclear.com/media/photos/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Strikingly Clear Windows logo: window cleaning in Troy, NY">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Strikingly Clear Windows | Window Washing in Troy, NY">
-  <meta name="twitter:description" content="Professional window washing serving the Troy, NY area. Ask about our winter off-season special.">
+  <meta name="twitter:title" content="Window Cleaning in Troy, NY | Strikingly Clear Windows">
+  <meta name="twitter:description" content="Locally owned window cleaning for homes and businesses in Troy, NY and nearby towns. Free quotes.">
+  <meta name="twitter:image" content="https://www.strikinglyclear.com/media/photos/og-image.jpg">
 
   <!-- Favicon: window mark from media/logo/business-logo.png -->
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -48,32 +53,87 @@
        STRUCTURED DATA (helps Google show your business in local search)
        Keep this in sync with the visible contact info and hours on the page.
        ========================================================= -->
+  <!-- SERVICE AREA: keep "areaServed" in sync with the town list in the
+       Service Area section and the "What areas do you serve?" FAQ.
+       FAQ: keep "FAQPage" below word-for-word in sync with the visible FAQ. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "Strikingly Clear Windows",
-    "description": "Professional window washing serving Troy, NY and the surrounding area, using water-fed pole and traditional squeegee methods.",
-    "url": "https://www.strikinglyclear.com/",
-    "telephone": "+1-802-565-2118",
-    "email": "info@strikinglyclear.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Troy",
-      "addressRegion": "NY",
-      "postalCode": "12180",
-      "addressCountry": "US"
-    },
-    "areaServed": {
-      "@type": "City",
-      "name": "Troy, NY"
-    },
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "17:00"
+        "@type": "WebSite",
+        "@id": "https://www.strikinglyclear.com/#website",
+        "url": "https://www.strikinglyclear.com/",
+        "name": "Strikingly Clear Windows",
+        "publisher": { "@id": "https://www.strikinglyclear.com/#business" }
+      },
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://www.strikinglyclear.com/#business",
+        "name": "Strikingly Clear Windows",
+        "slogan": "Difference you can see. Business you can trust.",
+        "description": "Locally owned window cleaning company in Troy, NY. Water-fed pole and hand squeegee window washing for homes and businesses in Troy and nearby Capital Region towns.",
+        "url": "https://www.strikinglyclear.com/",
+        "logo": "https://www.strikinglyclear.com/media/logo/business-logo.png",
+        "image": "https://www.strikinglyclear.com/media/photos/og-image.jpg",
+        "telephone": "+1-802-565-2118",
+        "email": "info@strikinglyclear.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Troy",
+          "addressRegion": "NY",
+          "postalCode": "12180",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          { "@type": "City",  "name": "Troy, NY" },
+          { "@type": "Place", "name": "Brunswick, NY" },
+          { "@type": "Place", "name": "North Greenbush, NY" },
+          { "@type": "Place", "name": "Wynantskill, NY" },
+          { "@type": "Place", "name": "East Greenbush, NY" },
+          { "@type": "City",  "name": "Rensselaer, NY" },
+          { "@type": "Place", "name": "Latham, NY" },
+          { "@type": "Place", "name": "Colonie, NY" },
+          { "@type": "Place", "name": "Averill Park, NY" },
+          { "@type": "Place", "name": "Sand Lake, NY" },
+          { "@type": "Place", "name": "Clifton Park, NY" },
+          { "@type": "Place", "name": "Halfmoon, NY" }
+        ],
+        "knowsAbout": ["Window cleaning", "Window washing", "Water-fed pole window cleaning", "Winter window cleaning"],
+        "makesOffer": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Residential window cleaning", "serviceType": "Window cleaning" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial window cleaning", "serviceType": "Window cleaning" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Water-fed pole window cleaning", "serviceType": "Window cleaning" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Winter window cleaning", "serviceType": "Window cleaning" } }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "17:00"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.strikinglyclear.com/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Do you wash windows in the winter?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Winter window washing takes specialized techniques and cleaning solutions, and we're equipped for it. We schedule around the weather and are currently offering an off-season special." } },
+          { "@type": "Question", "name": "How much does window cleaning cost in Troy, NY?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Pricing depends on the number, size and accessibility of your windows. We offer free, no-obligation quotes so you know the exact price up front." } },
+          { "@type": "Question", "name": "Can you clean upper-floor windows?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our water-fed pole lets us clean upper-floor windows from the ground, so there are no ladders leaning against your siding." } },
+          { "@type": "Question", "name": "What is a water-fed pole?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A water-fed pole is an extendable pole with a soft brush that sprays purified water onto the glass. Because the water is purified, it dries clean without spots. It lets us safely clean upper-story windows from the ground." } },
+          { "@type": "Question", "name": "Do you clean windows for businesses?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. We clean windows for homes and businesses in Troy and nearby towns. Tell us about your property and we'll give you a free quote." } },
+          { "@type": "Question", "name": "How often should I have my windows washed?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Many homeowners in Upstate New York have their windows washed two or more times a year. Businesses often choose more frequent service. We're happy to recommend a schedule." } },
+          { "@type": "Question", "name": "What areas do you serve?",
+            "acceptedAnswer": { "@type": "Answer", "text": "We're based in Troy, NY and also serve Brunswick, North Greenbush, Wynantskill, East Greenbush, Rensselaer, Latham, Colonie, Averill Park, Sand Lake, Clifton Park and Halfmoon. If you're not sure whether we cover your location, contact us." } }
+        ]
       }
     ]
   }
@@ -129,15 +189,15 @@
                for search engines and screen readers. Logo file: made from
                media/logo/business-logo.png (background removed, tagline cut out). -->
           <h1 class="hero-logo">
-            <img src="media/logo/logo-hero.png" alt="Strikingly Clear Windows" width="1482" height="581">
-            <span class="visually-hidden">Professional Window Washing in Troy, NY</span>
+            <img src="media/logo/logo-hero.png" alt="Strikingly Clear Windows" width="1482" height="581" fetchpriority="high">
+            <span class="visually-hidden">Window Cleaning and Window Washing in Troy, NY</span>
           </h1>
           <p class="eyebrow hero-tagline"><span>Difference you can see.</span> <span>Business you can trust.</span></p>
           <p class="hero-subtitle">
             No matter the time of year, your windows should look crystal clear. Your customers
             will see the clarity, and your home will look brighter. Strikingly Clear
-            Windows is locally owned here in Troy, also serving the surrounding area. Call or
-            email today and see the difference!
+            Windows is a locally owned window cleaning company here in Troy, NY, also serving
+            the surrounding area. Call or email today and see the difference!
           </p>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary">Get a Quote</a>
@@ -160,7 +220,7 @@
         <header class="section-header">
           <p class="eyebrow">Our Methods</p>
           <h2>Professional Windows Call for Professional Methods</h2>
-          <p>We pick the method that fits your windows and the weather. Whether by hand or with a water-fed pole, your window comes out looking spotless all the same.</p>
+          <p>We pick the window cleaning method that fits your windows and the weather. Whether by hand or with a water-fed pole, your windows come out looking spotless all the same.</p>
         </header>
 
         <!-- Photo boxes: picture and text, alternating sides on wider screens.
@@ -293,7 +353,7 @@
           <h2>About Strikingly Clear Windows</h2>
         </header>
 
-        <p>Strikingly Clear Windows is owned and operated by Isaac Striker, an experienced window washing professional. We have the tools and the know-how to give your windows the best washes with clear and honest pricing. </p>
+        <p>Strikingly Clear Windows is owned and operated by Isaac Striker, an experienced window washing professional. We have the tools and the know-how to give your windows the best washes with clear and honest pricing. Based in Troy, NY, we clean windows for homes and businesses across the Capital Region.</p>
       </div>
     </section>
 
@@ -338,17 +398,33 @@
 
     <!-- =========================================================
          SERVICE AREA
-         FUTURE: when town pages are built, add a list of links here, e.g.
-         <ul class="area-list"><li><a href="service-areas/albany.html">Albany</a></li></ul>
-         Also update "areaServed" in the structured data in <head>.
+         SERVICE AREA: keep this town list in sync with "areaServed" in the
+         structured data in <head> and the "What areas do you serve?" FAQ.
+         FUTURE: when town pages are built, turn each town into a link, e.g.
+         <li><a href="service-areas/brunswick.html">Brunswick</a></li>
          ========================================================= -->
     <section class="section section-alt service-area" id="service-area">
       <div class="container container-narrow">
         <div class="service-area-box">
           <span class="service-area-icon" aria-hidden="true">📍</span>
           <div>
-            <h2>Serving the Troy Area</h2>
-            <p>Strikingly Clear Windows is based in Troy, NY and serves homes and businesses throughout the Troy area. Not sure if you're in range? <a href="#contact">Get in touch</a> and we'll let you know.</p>
+            <h2>Serving Troy, NY and the Capital Region</h2>
+            <p>Strikingly Clear Windows is based in Troy, NY and provides window cleaning for homes and businesses in Troy and these nearby towns:</p>
+            <ul class="area-list">
+              <li>Troy</li>
+              <li>Brunswick</li>
+              <li>North Greenbush</li>
+              <li>Wynantskill</li>
+              <li>East Greenbush</li>
+              <li>Rensselaer</li>
+              <li>Latham</li>
+              <li>Colonie</li>
+              <li>Averill Park</li>
+              <li>Sand Lake</li>
+              <li>Clifton Park</li>
+              <li>Halfmoon</li>
+            </ul>
+            <p>Not sure if you're in range? <a href="#contact">Get in touch</a> and we'll let you know.</p>
           </div>
         </div>
       </div>
@@ -372,13 +448,23 @@
           </details>
 
           <details class="faq-item">
-            <summary>How much does window washing cost in Troy, NY?</summary>
+            <summary>How much does window cleaning cost in Troy, NY?</summary>
             <p>Pricing depends on the number, size and accessibility of your windows. We offer free, no-obligation quotes so you know the exact price up front.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can you clean upper-floor windows?</summary>
+            <p>Yes. Our water-fed pole lets us clean upper-floor windows from the ground, so there are no ladders leaning against your siding.</p>
           </details>
 
           <details class="faq-item">
             <summary>What is a water-fed pole?</summary>
             <p>A water-fed pole is an extendable pole with a soft brush that sprays purified water onto the glass. Because the water is purified, it dries clean without spots. It lets us safely clean upper-story windows from the ground.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do you clean windows for businesses?</summary>
+            <p>Yes. We clean windows for homes and businesses in Troy and nearby towns. Tell us about your property and we'll give you a <a href="#contact">free quote</a>.</p>
           </details>
 
           <details class="faq-item">
@@ -388,7 +474,7 @@
 
           <details class="faq-item">
             <summary>What areas do you serve?</summary>
-            <p>We're based in Troy, NY and serve the surrounding Troy area. If you're not sure whether we cover your location, <a href="#contact">contact us</a>.</p>
+            <p>We're based in Troy, NY and also serve Brunswick, North Greenbush, Wynantskill, East Greenbush, Rensselaer, Latham, Colonie, Averill Park, Sand Lake, Clifton Park and Halfmoon. If you're not sure whether we cover your location, <a href="#contact">contact us</a>.</p>
           </details>
         </div>
       </div>
@@ -396,9 +482,8 @@
 
     <!-- =========================================================
          CONTACT / FREE QUOTE
-         NOTE: No backend yet. On submit, script.js validates the form
-         and opens the visitor's email app with the details filled in.
-         Later this can be swapped for a form service (Formspree, Netlify Forms, etc.).
+         On submit, script.js validates the form and sends it through
+         Web3Forms, which emails it to info@strikinglyclear.com.
          ========================================================= -->
     <section class="section section-cta" id="contact">
       <div class="container contact-inner">
@@ -476,7 +561,7 @@
     <div class="container footer-inner">
       <div class="footer-col">
         <p class="footer-logo">Strikingly Clear <strong>Windows</strong></p>
-        <p>Professional window washing serving the Troy, NY area.</p>
+        <p>Window cleaning and window washing in Troy, NY and the Capital Region.</p>
       </div>
 
       <div class="footer-col">

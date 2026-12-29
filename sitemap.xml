@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PLACEHOLDER: replace the domain. Add a <url> entry for each new page
-     (service-area pages, blog posts) as they are created. -->
+<!-- Add a <url> entry for each new page (service-area pages, blog posts) as
+     they are created, and update <lastmod> when a page changes. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.strikinglyclear.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>

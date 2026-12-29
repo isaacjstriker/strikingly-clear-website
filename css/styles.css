@@ -1044,37 +1044,32 @@ main:focus { outline: none; }
   margin-bottom: 0.5rem;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
 }
+/* Town list: small frosted-glass pills */
+.area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.9rem 0 1.1rem;
+}
+.area-list li {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  background: linear-gradient(to bottom, #ffffff, #e3f2fc);
+  border: 1px solid rgba(0, 129, 204, 0.35);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 3px rgba(0, 74, 173, 0.12);
+}
 /* Phones: orb above the text so the text keeps the full width */
 @media (max-width: 639px) {
   .service-area-box { flex-direction: column; padding: 1.75rem 1.5rem; }
 }
 
-/* FUTURE: town list styles, for when service-area pages are added */
-.area-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.area-list span,
-.area-list a {
-  display: inline-block;
-  padding: 0.55rem 1.2rem;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  font-weight: 500;
-  color: var(--color-dark);
-}
-/* Hover style for when town names become links to town pages */
-.area-list a:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
-}
+/* FUTURE: when town names become links to town pages, the pill styles
+   above apply to the <li>; these make the link fill the pill. */
+.area-list a { color: inherit; text-decoration: none; }
+.area-list a:hover { color: var(--color-primary); text-decoration: underline; }
 
 
 
