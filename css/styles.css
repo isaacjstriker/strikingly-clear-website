@@ -810,17 +810,60 @@ ul, ol { list-style: none; }
 
 .step { text-align: center; padding: 0 1rem; }
 
+/* Section background: media/photos/strikingly_clear_2.jpg under a navy
+   shade (logo navy) so the white text stays readable. */
+.section-steps {
+  background-color: var(--color-dark); /* shows while the photo loads */
+  background-image:
+    linear-gradient(rgba(0, 11, 61, 0.78), rgba(0, 11, 61, 0.78)),
+    url("../media/photos/strikingly_clear_2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: rgba(255, 255, 255, 0.92);
+}
+.section-steps h2,
+.section-steps h3 { color: var(--color-white); }
+.section-steps .eyebrow { color: #3fa9e8; } /* light tint of the logo bright blue */
+
+/* Frutiger Aero orbs: glossy blue gel spheres with a white rim, a shine on
+   the top half, a soft glow along the bottom and a blue halo. */
 .step-number {
+  position: relative;
+  isolation: isolate;           /* keeps the shine behind the number */
   display: inline-grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  background: var(--color-primary);
   color: var(--color-white);
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 11, 61, 0.5);
+  background: radial-gradient(circle at 50% 120%,
+    #6cc4f0 0%,                 /* light glow at the bottom */
+    var(--color-accent) 30%,
+    #0062bf 60%,
+    var(--color-primary) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 -6px 12px rgba(108, 196, 240, 0.6),
+    0 4px 14px rgba(0, 0, 0, 0.3),
+    0 0 22px rgba(0, 129, 204, 0.55);
   margin-bottom: 1rem;
+}
+/* Glossy highlight across the top half */
+.step-number::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  left: 14%;
+  right: 14%;
+  height: 46%;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1));
+  pointer-events: none;
 }
 .step h3 { margin-bottom: 0.5rem; }
 
@@ -828,35 +871,163 @@ ul, ol { list-style: none; }
 /* ==========================================================================
    11. WHY CHOOSE US FEATURES
    ========================================================================== */
+/* Section background: media/photos/strikingly_clear_3.jpg under a navy
+   shade (logo navy) so the white heading stays readable. */
+.section-why {
+  background-color: var(--color-dark); /* shows while the photo loads */
+  background-image:
+    linear-gradient(rgba(0, 11, 61, 0.72), rgba(0, 11, 61, 0.72)),
+    url("../media/photos/strikingly_clear_3.jpg");
+  background-size: cover;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+}
+.section-why .section-header h2 { color: var(--color-white); }
+.section-why .eyebrow { color: #3fa9e8; } /* light tint of the logo bright blue */
+
 .feature-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
 
+/* Frutiger Aero frosted-glass tiles: the photo blurs through a white glass
+   pane with a white rim, a glossy shine on the top half, a soft aqua glow
+   along the bottom and the logo-green accent bar on the left. */
 .feature {
+  position: relative;
+  isolation: isolate;            /* keeps the shine behind the text */
+  overflow: hidden;
   padding: 1.5rem;
-  border-left: 4px solid var(--color-green);
-  background: var(--color-light);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: 18px;
+  background: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(240, 248, 254, 0.93) 50%,
+    rgba(214, 236, 250, 0.92) 100%);  /* tints of the logo bright blue */
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-left: 5px solid var(--color-green);
+  box-shadow:
+    inset 0 1px 0 #ffffff,                       /* bright top edge */
+    inset 0 -10px 20px rgba(63, 169, 232, 0.18), /* glow along the bottom */
+    0 8px 24px rgba(0, 0, 0, 0.3),
+    0 0 18px rgba(0, 129, 204, 0.25);            /* soft blue halo on the dark photo */
+  transition: transform var(--transition), box-shadow var(--transition);
 }
-.feature h3 { margin-bottom: 0.5rem; }
+/* Glossy shine across the top half */
+.feature::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  border-radius: 0 18px 50% 50% / 0 18px 16% 16%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -10px 24px rgba(63, 169, 232, 0.28),
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    0 0 26px rgba(0, 129, 204, 0.45);
+}
+.feature h3 {
+  margin-bottom: 0.5rem;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+/* Browsers without blur support get a more solid pane so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .feature { background: linear-gradient(to bottom, #ffffff, #eaf5fd 50%, #d6ecfa); }
+}
 
 
 /* ==========================================================================
    12. SERVICE AREA
    ========================================================================== */
+/* Frutiger Aero glass panel (same family as the Winter Special box): sky-blue
+   gradient, glossy shine across the top, green rim (logo green) with a
+   white inner rim, and the map pin set in a clear glass orb. */
 .service-area-box {
+  position: relative;
+  isolation: isolate;            /* keeps the shine behind the content */
+  overflow: hidden;
   display: flex;
   align-items: flex-start;
   gap: 1.25rem;
   padding: 2rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border-radius: 24px;
+  background: linear-gradient(to bottom,
+    #ffffff 0%,
+    #eaf6fd 45%,
+    #d2e9f8 100%);               /* tints of the logo bright blue */
+  border: 2px solid var(--color-green);
+  box-shadow:
+    inset 0 1px 0 #ffffff,                       /* bright top edge */
+    inset 0 0 0 2px rgba(255, 255, 255, 0.75),   /* white inner rim */
+    inset 0 -14px 28px rgba(63, 169, 232, 0.2),  /* glow along the bottom */
+    0 12px 32px rgba(0, 129, 204, 0.2);
 }
-.service-area-icon { font-size: 2.25rem; line-height: 1; }
-.service-area-box h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+/* Glossy shine across the top half */
+.service-area-box::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  border-radius: 24px 24px 50% 50% / 24px 24px 14% 14%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+/* Map pin in a clear aqua glass orb */
+.service-area-icon {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 1.9rem;
+  line-height: 1;
+  background: radial-gradient(circle at 50% 115%,
+    #bfe6fa 0%,
+    #e9f6fd 45%,
+    #ffffff 100%);
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 -6px 12px rgba(63, 169, 232, 0.35),
+    0 4px 12px rgba(0, 129, 204, 0.3),
+    0 0 0 1px rgba(0, 129, 204, 0.25);
+}
+.service-area-icon::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  left: 14%;
+  right: 14%;
+  height: 45%;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
+  pointer-events: none;
+}
+.service-area-box h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+/* Phones: orb above the text so the text keeps the full width */
+@media (max-width: 639px) {
+  .service-area-box { flex-direction: column; padding: 1.75rem 1.5rem; }
+}
 
 /* FUTURE: town list styles, for when service-area pages are added */
 .area-list {
@@ -1007,6 +1178,7 @@ ul, ol { list-style: none; }
 }
 
 .form-status { font-weight: 500; min-height: 1.5rem; }
+.quote-form button[disabled] { opacity: 0.7; cursor: progress; } /* while sending */
 .form-status.is-error   { color: var(--color-error); }
 .form-status.is-success { color: var(--color-success); }
 

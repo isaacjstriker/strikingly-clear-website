@@ -47,10 +47,11 @@ clear-view-windows/
 | What                         | Where                                                         |
 |------------------------------|---------------------------------------------------------------|
 | Brand colors, fonts, spacing | `css/styles.css` → section 1 "Design Tokens"                  |
-| Phone, email, domain         | Search all files for `PLACEHOLDER`                            |
+| Phone, email                 | `index.html` → search `CONTACT` (contact section, footer) **and** `telephone` in `<head>`; `js/script.js` → `SETTINGS.contactPhone` / `contactEmail` |
+| Domain                       | Search all files for `PLACEHOLDER`                            |
 | Winter special offer text    | `index.html` → WINTER OFF-SEASON SPECIAL → `.special-offer`   |
 | Business hours               | `index.html` → search `HOURS` (contact section, footer) **and** `openingHoursSpecification` in `<head>` |
-| Quote form recipient email   | `js/script.js` → `SETTINGS.quoteEmail`                        |
+| Quote form recipient email   | Web3Forms dashboard (web3forms.com). Access key: `js/script.js` → `SETTINGS.web3formsKey` |
 | Hero photo                   | Replace `media/photos/hero_image.jpg` (about 2000×1000, under 300 KB), see `styles.css` section 6 |
 | Logo                         | Put the designer's file in `media/logo/` and update the `<img>` in the header |
 
@@ -62,7 +63,7 @@ and update the "Winter Special" nav link and the page `<title>`.
 
 ## Before going live
 
-- [ ] Replace all `PLACEHOLDER` values (phone, email, domain, winter offer details, About Us text)
+- [ ] Replace all `PLACEHOLDER` values (domain, winter offer details, About Us text)
 - [ ] Add `media/photos/og-image.jpg` (1200×630) for social media link previews
 - [ ] Add the designer's logo
 - [ ] Set up a Google Business Profile with the same name, phone, hours and area

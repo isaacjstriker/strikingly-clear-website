@@ -18,9 +18,16 @@
    1. SETTINGS
    ========================================================================== */
 const SETTINGS = {
-  // PLACEHOLDER: email address that receives quote requests
-  quoteEmail: "info@strikinglyclear.com",
+  // Quote form delivery (Web3Forms, free plan: 250 submissions a month).
+  // The access key is meant to be public: it can only send to the inbox it
+  // was created for (info@strikinglyclear.com). The receiving address is
+  // managed in the Web3Forms dashboard, not here.
+  web3formsKey: "77206a3d-5d99-438c-8151-56e22bad9810",
+  web3formsEndpoint: "https://api.web3forms.com/submit",
   quoteSubject: "Free Quote Request (Winter Special) — Strikingly Clear Windows",
+  // Shown to visitors if the form can't be sent
+  contactPhone: "(802) 565-2118",
+  contactEmail: "info@strikinglyclear.com",
   // How far (px) the page must scroll before the header gets a shadow
   headerShadowOffset: 10,
 };
@@ -89,19 +96,21 @@ function initFooterYear() {
 
 /* ==========================================================================
    5. QUOTE FORM
-   There is no backend yet, so on a valid submit we open the visitor's
-   email app with the quote details pre-filled.
-
-   LATER: to use a form service (Formspree, Netlify Forms, etc.), replace
-   sendQuote() with a fetch() call to that service.
+   Validates the form, then sends it in the background to Web3Forms, which
+   emails it to info@strikinglyclear.com. The visitor stays on the page.
    ========================================================================== */
 function initQuoteForm() {
   const form = document.getElementById("quote-form");
   const status = document.getElementById("form-status");
   if (!form || !status) return;
 
-  form.addEventListener("submit", (event) => {
+  const button = form.querySelector('button[type="submit"]');
+  const buttonLabel = button ? button.textContent : "";
+  let sending = false;
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return; // ignore double-clicks while a request is in flight
     clearErrors(form);
 
     const data = Object.fromEntries(new FormData(form).entries());
@@ -113,13 +122,35 @@ function initQuoteForm() {
       return;
     }
 
-    sendQuote(data);
-    setStatus(
-      status,
-      "Thanks! Your email app should open with your request. If it doesn't, please call or email us directly.",
-      "success"
-    );
-    form.reset();
+    sending = true;
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Sending…";
+    }
+    setStatus(status, "Sending your request…", "info");
+
+    try {
+      await sendQuote(data);
+      setStatus(
+        status,
+        "Thanks! Your quote request has been sent. We'll be in touch within one business day.",
+        "success"
+      );
+      form.reset();
+    } catch (error) {
+      setStatus(
+        status,
+        `Sorry, your request couldn't be sent. Please call us at ${SETTINGS.contactPhone} ` +
+          `or email ${SETTINGS.contactEmail}.`,
+        "error"
+      );
+    } finally {
+      sending = false;
+      if (button) {
+        button.disabled = false;
+        button.textContent = buttonLabel;
+      }
+    }
   });
 }
 
@@ -144,25 +175,45 @@ function validateQuote(data) {
   return errors;
 }
 
-/* Builds a mailto: link and opens it */
-function sendQuote(data) {
-  const body = [
-    `Name: ${data.name}`,
-    `Phone: ${data.phone}`,
-    `Email: ${data.email || "(not provided)"}`,
-    `Address / Neighborhood: ${data.address}`,
-    `Property Type: ${data.property}`,
-    "",
-    "Details:",
-    data.message || "(none)",
-  ].join("\n");
+/* Sends the quote to Web3Forms. Resolves on success, throws on any failure.
+   The labels below become the row names in the email you receive. */
+async function sendQuote(data) {
+  // Spam trap: real visitors never see the hidden "botcheck" box. If it is
+  // ticked, a bot filled in the form, so pretend it worked and send nothing.
+  if (data.botcheck) return;
 
-  const mailto =
-    `mailto:${SETTINGS.quoteEmail}` +
-    `?subject=${encodeURIComponent(SETTINGS.quoteSubject)}` +
-    `&body=${encodeURIComponent(body)}`;
+  const email = (data.email || "").trim();
+  const payload = {
+    access_key: SETTINGS.web3formsKey,
+    subject: SETTINGS.quoteSubject,
+    from_name: "Strikingly Clear Windows Website",
+    "Name": data.name.trim(),
+    "Phone": data.phone.trim(),
+    "Email": email || "(not provided)",
+    "Address / Neighborhood": data.address.trim(),
+    "Property Type": data.property,
+    "Details": (data.message || "").trim() || "(none)",
+  };
+  // Lets you hit Reply in your inbox to answer the customer directly
+  if (email) payload.replyto = email;
 
-  window.location.href = mailto;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const response = await fetch(SETTINGS.web3formsEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || `Web3Forms error ${response.status}`);
+    }
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 /* ---------- Form helpers ---------- */
@@ -193,7 +244,8 @@ function clearErrors(form) {
 function setStatus(el, message, type) {
   el.textContent = message;
   el.classList.remove("is-error", "is-success");
-  el.classList.add(type === "error" ? "is-error" : "is-success");
+  if (type === "error") el.classList.add("is-error");
+  if (type === "success") el.classList.add("is-success");
 }
 
 

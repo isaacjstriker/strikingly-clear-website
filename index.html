@@ -55,7 +55,7 @@
     "name": "Strikingly Clear Windows",
     "description": "Professional window washing serving Troy, NY and the surrounding area, using water-fed pole and traditional squeegee methods.",
     "url": "https://www.strikinglyclear.com/",
-    "telephone": "+1-518-555-0123",
+    "telephone": "+1-802-565-2118",
     "email": "info@strikinglyclear.com",
     "address": {
       "@type": "PostalAddress",
@@ -71,13 +71,7 @@
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Monday",
-        "opens": "13:00",
-        "closes": "18:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Tuesday", "Thursday"],
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
         "opens": "09:00",
         "closes": "17:00"
       }
@@ -262,28 +256,28 @@
     <!-- =========================================================
          HOW IT WORKS
          ========================================================= -->
-    <section class="section" id="how-it-works">
+    <section class="section section-steps" id="how-it-works">
       <div class="container">
         <header class="section-header">
           <p class="eyebrow">How It Works</p>
-          <h2>Clean Windows in 3 Simple Steps</h2>
+          <h2>Our Process</h2>
         </header>
 
         <ol class="steps">
           <li class="step">
             <span class="step-number">1</span>
-            <h3>Request a Quote</h3>
-            <p>Call us or fill out the form below. Tell us about your property and your windows.</p>
+            <h3>Get a Free Quote</h3>
+            <p>Call us or fill out the form below. Tell us about your property and your windows. Generally, we like to see the property ourselves, but if you send some photos along, that will suffice.</p>
           </li>
           <li class="step">
             <span class="step-number">2</span>
-            <h3>Schedule Your Cleaning</h3>
+            <h3>Get Scheduled</h3>
             <p>We'll give you a clear, upfront price and book a time that works for you.</p>
           </li>
           <li class="step">
             <span class="step-number">3</span>
-            <h3>Enjoy the View</h3>
-            <p>We arrive on time, do the job right and leave your windows clean and clear.</p>
+            <h3>Windows Washed</h3>
+            <p>We'll do a walk-around and note any current damage to windows (cracks, scratches, compromised seals, etc) before cleaning them. Each pane gets checked after they're washed to ensure no soap or streaks are left behind.</p>
           </li>
         </ol>
       </div>
@@ -291,8 +285,6 @@
 
     <!-- =========================================================
          ABOUT US
-         PLACEHOLDER: replace the bracketed text with your own story
-         before going live.
          ========================================================= -->
     <section class="section section-alt" id="about-us">
       <div class="container container-narrow">
@@ -301,15 +293,14 @@
           <h2>About Strikingly Clear Windows</h2>
         </header>
 
-        <p>[Introduce yourself: who owns and runs Strikingly Clear Windows, and what got you started in window washing.]</p>
-        <p>[Share how long you've been in business, what you care about on every job, and what customers can expect when they hire you.]</p>
+        <p>Strikingly Clear Windows is owned and operated by Isaac Striker, an experienced window washing professional. We have the tools and the know-how to give your windows the best washes with clear and honest pricing. </p>
       </div>
     </section>
 
     <!-- =========================================================
          WHY CHOOSE US
          ========================================================= -->
-    <section class="section" id="why-us">
+    <section class="section section-why" id="why-us">
       <div class="container">
         <header class="section-header">
           <p class="eyebrow">Why Strikingly Clear Windows</p>
@@ -416,9 +407,9 @@
           <h2>Ready for Clear Windows?</h2>
           <p>Tell us a little about your property and we'll get back to you with a free estimate. Be sure to ask about our winter off-season special.</p>
 
-          <!-- PLACEHOLDER: phone and email -->
+          <!-- CONTACT: keep phone and email in sync with the footer and structured data in <head> -->
           <ul class="contact-list">
-            <li><strong>Phone:</strong> <a href="tel:+15185550123">(518) 555-0123</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+18025652118">(802) 565-2118</a></li>
             <li><strong>Email:</strong> <a href="mailto:info@strikinglyclear.com">info@strikinglyclear.com</a></li>
             <li><strong>Based in:</strong> Troy, NY</li>
           </ul>
@@ -426,9 +417,8 @@
           <!-- HOURS: keep in sync with the footer and structured data in <head> -->
           <h3 class="hours-title">Hours</h3>
           <ul class="hours-list">
-            <li><span>Monday</span><span>1:00 – 6:00 PM</span></li>
-            <li><span>Tuesday</span><span>9:00 AM – 5:00 PM</span></li>
-            <li><span>Thursday</span><span>9:00 AM – 5:00 PM</span></li>
+            <li><span>Monday – Friday</span><span>9:00 AM – 5:00 PM</span></li>
+            <li><span>Saturday – Sunday</span><span>Closed</span></li>
           </ul>
         </div>
 
@@ -467,6 +457,9 @@
             <textarea id="message" name="message" rows="4" placeholder="Approximate number of windows, number of stories, etc."></textarea>
           </div>
 
+          <!-- Spam trap for bots (Web3Forms "botcheck"). Hidden from people and screen readers. -->
+          <input type="checkbox" name="botcheck" class="form-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
+
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
           <button type="submit" class="btn btn-primary btn-block">Request My Free Quote</button>
@@ -488,8 +481,8 @@
 
       <div class="footer-col">
         <h4>Contact</h4>
-        <!-- PLACEHOLDER: phone and email -->
-        <p><a href="tel:+15185550123">(518) 555-0123</a></p>
+        <!-- CONTACT: keep phone and email in sync with the contact section and structured data -->
+        <p><a href="tel:+18025652118">(802) 565-2118</a></p>
         <p><a href="mailto:info@strikinglyclear.com">info@strikinglyclear.com</a></p>
         <p>Troy, NY</p>
       </div>
@@ -497,9 +490,8 @@
       <div class="footer-col">
         <h4>Hours</h4>
         <!-- HOURS: keep in sync with the contact section and structured data -->
-        <p>Mon: 1:00 – 6:00 PM</p>
-        <p>Tue: 9:00 AM – 5:00 PM</p>
-        <p>Thu: 9:00 AM – 5:00 PM</p>
+        <p>Mon – Fri: 9:00 AM – 5:00 PM</p>
+        <p>Sat – Sun: Closed</p>
       </div>
 
       <!-- FUTURE: Social media links
