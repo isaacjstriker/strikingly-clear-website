@@ -228,8 +228,11 @@ function showErrors(form, errors) {
 
     const msg = document.createElement("p");
     msg.className = "field-error";
+    msg.id = `${input.id}-error`;
     msg.textContent = message;
     row.appendChild(msg);
+    // Screen readers read the error when the field is focused
+    input.setAttribute("aria-describedby", msg.id);
 
     if (index === 0) input.focus(); // focus the first problem field
   });
@@ -238,7 +241,10 @@ function showErrors(form, errors) {
 function clearErrors(form) {
   form.querySelectorAll(".has-error").forEach((row) => row.classList.remove("has-error"));
   form.querySelectorAll(".field-error").forEach((msg) => msg.remove());
-  form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+  form.querySelectorAll("[aria-invalid]").forEach((el) => {
+    el.removeAttribute("aria-invalid");
+    el.removeAttribute("aria-describedby");
+  });
 }
 
 function setStatus(el, message, type) {
